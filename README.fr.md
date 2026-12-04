@@ -29,7 +29,7 @@ Ce dépôt peut encore contenir des éléments dont vous n’êtes pas libre de 
 |-----------|---------------------|----------|
 | Autodesk Maya DevKit (headers / libs) | `__PLUGIN__/04_COMPILATION/_INPUTS_/INCLUDE/20xx_*` | Propriété Autodesk — à ne pas redistribuer sans droit ; préférez un DevKit obtenu auprès d’Autodesk |
 | wxWidgets 2.8.x | `INCLUDE/wx_vs8`, `INCLUDE/wx_vs9` | Licence wxWindows / LGPL-like — voir les notices wxWidgets |
-| Jetty, JDK emballé, etc. | installers / serveur de licence | Licences propres à chaque binaire |
+| Jetty **7.1.5**, servlet-api **2.5**, JDK **6**, ProGuard **4.5.x**, JavaService | `dist/lib/` du serveur de licence, `JAVASERVICE/` | **Non livrés** — à se procurer séparément ; chaque binaire a sa propre licence |
 
 Maya® est une marque d’Autodesk, Inc. Ce projet n’est pas affilié à Autodesk.
 
@@ -87,7 +87,7 @@ Le packaging installer conserve des **copies** sous `__PLUGIN__/05_INSTALLER/WIN
 └── __ADMIN__/                ← outils internes licence (RSAKeyGen, SupaLicense)
 ```
 
-Les **binaires d’époque** (`.mll`, `.so`, installers `.exe`) et snapshots datés ont été retirés : le dépôt est orienté **sources**. Les dossiers `_OUTPUTS_/` restent comme cibles de build vides.
+**Publication sources only :** les binaires rebuildables (`.mll`, `.so`, `.exe`, `.jar`, `.war`, …) et dépôts externes (Jetty, ProGuard, JDK, …) **ne sont pas** dans git — les dossiers `_OUTPUTS_/` / `dist/` / `lib/` restent comme cibles de build vides.
 
 ---
 
@@ -111,7 +111,9 @@ Les **binaires d’époque** (`.mll`, `.so`, installers `.exe`) et snapshots dat
 | **Autodesk Maya DevKit** | Headers & libs pour Maya **2009 / 2010 / 2011**, 32 et 64 bits (`OpenMaya`, `Foundation`, …). Des copies d’époque sont dans `__PLUGIN__/04_COMPILATION/_INPUTS_/INCLUDE/{2009,2010,2011}_{32,64}/`. |
 | **wxWidgets** | **2.8.11** (`wx_vs8` / `wx_vs9` dans `INCLUDE/`). Libs liées : `wxmsw28u_core`, `wxbase28u`, `wxbase28u_net` (Windows) ; `wx-config` (Linux). |
 | **Boost** | Au minimum `boost::thread` (mutex / condition) — typiquement fourni via l’environnement Maya / Boost de l’époque. |
-| **Java** | **JDK 6** (un JDK 1.6.0_21 est même emballé dans l’installer Windows). Sert à l’outil d’encryptage et au serveur de licence. |
+| **Java** | **JDK 6** (arbres d’époque : `jdk1.6.0_21` sous `JAVASERVICE/` — **hors git**). Outil d’encryptage + serveur de licence. |
+| **Jetty 7.1.5** + **servlet-api 2.5** | Déposer les jars d’époque dans `LocalServerEmbedded/dist/lib/` (et `server/data/lib/` sous Linux). |
+| **ProGuard 4.5.x** | Durcissement optionnel après le build du jar serveur (`proguard.bat` / `proguard.pro`). |
 | **Python** | Scripts Maya **2.x** (Maya 2009–2011). |
 
 ### Windows
@@ -131,7 +133,7 @@ Les **binaires d’époque** (`.mll`, `.so`, installers `.exe`) et snapshots dat
 | Maya installée | Chemins d’époque du type `/usr/autodesk/maya2011-x64/{include,lib}` |
 | **wxWidgets** système | Flags via `wx-config --cxxflags` / `--libs` |
 
-> **Note redistribution.** Le dossier `INCLUDE/` (DevKit Maya + arbres wxWidgets) et le JDK emballé sont **exclus du dépôt Git** (voir `.gitignore`) : à se procurer séparément pour recompiler. Vérifiez les conditions Autodesk / wxWidgets avant toute redistribution locale de ces SDK.
+> **Note redistribution.** DevKit Maya / wxWidgets (`INCLUDE/`), JDK, Jetty, servlet-api, ProGuard et autres dépôts externes sont **exclus de git** (voir `.gitignore`) : à se procurer séparément pour recompiler. Vérifiez les conditions de chaque éditeur avant toute redistribution locale.
 
 ---
 
@@ -192,12 +194,13 @@ Fichiers cœur souvent retouchés à l’époque : `st3dsr1compute.*` (calcul), 
 
 ### 5. Serveur de licence (archival)
 
-Conservé comme pièce de la **stack commerciale as-was** (voir [Licence](#licence)). Sources / packaging :
+Conservé en **sources** pour la stack commerciale as-was (voir [Licence](#licence)). Rebuild local :
 
-- Serveur embarqué : `05_INSTALLER/WINDOWS/_INPUTS_/LocalServerEmbedded/`
-- Admin licences : `__ADMIN__/SupaLicense`, `__ADMIN__/RSAKeyGen`
-- Étape de durcissement d’époque : `LocalServerEmbedded/proguard.bat`
-- Procédure utilisateur d’époque : [manuel serveur](docs/server-manual.pdf) (ère Java 6, ports 3636 / 8563)
+1. Se procurer **JDK 6**, jars **Jetty 7.1.5** + **servlet-api 2.5** → les placer sous `LocalServerEmbedded/dist/lib/` (miroir sous Linux `server/data/lib/` si besoin).
+2. Compiler le projet NetBeans `05_INSTALLER/WINDOWS/_INPUTS_/LocalServerEmbedded/` → `dist/LocalServerEmbedded.jar`.
+3. Durcissement optionnel d’époque : installer **ProGuard 4.5.x** à côté du projet et lancer `proguard.bat` → `LocalServerEmbedded_out.jar` (celui que NSIS emballe).
+4. Outils admin : `__ADMIN__/SupaLicense`, `__ADMIN__/RSAKeyGen` (sources only ; rebuild du WAR en local).
+5. Procédure utilisateur d’époque : [manuel serveur](docs/server-manual.pdf) (ère Java 6, ports 3636 / 8563)
 
 ---
 

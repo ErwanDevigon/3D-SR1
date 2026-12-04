@@ -21,6 +21,12 @@ Thumbs.db
 *.exp
 *.lib
 *.class
+*.jar
+*.war
+*.exe
+*.dll
+*.mll
+*.so
 *.sbr
 BuildLog.htm
 mt.dep
@@ -32,3 +38,14 @@ __PLUGIN__/04_COMPILATION/_INPUTS_/INCLUDE/
 
 # Bundled JDK (use a system / downloaded JDK 6+ instead)
 __PLUGIN__/05_INSTALLER/WINDOWS/_INPUTS_/JAVASERVICE/jdk*/
+
+# External Java toolchain drops (place locally after download)
+__PLUGIN__/05_INSTALLER/WINDOWS/_INPUTS_/LocalServerEmbedded/proguard*/
+__PLUGIN__/05_INSTALLER/WINDOWS/_INPUTS_/LocalServerEmbedded/dist/**
+!__PLUGIN__/05_INSTALLER/WINDOWS/_INPUTS_/LocalServerEmbedded/dist/.gitkeep
+!__PLUGIN__/05_INSTALLER/WINDOWS/_INPUTS_/LocalServerEmbedded/dist/lib/
+!__PLUGIN__/05_INSTALLER/WINDOWS/_INPUTS_/LocalServerEmbedded/dist/lib/.gitkeep
+__PLUGIN__/05_INSTALLER/LINUX/server/data/lib/**
+!__PLUGIN__/05_INSTALLER/LINUX/server/data/lib/.gitkeep
+__ADMIN__/SupaLicense/dist/**
+!__ADMIN__/SupaLicense/dist/.gitkeep

@@ -29,7 +29,7 @@ This repository may still contain material you are not free to relicense:
 |-----------|------------------|------|
 | Autodesk Maya DevKit (headers / libs) | `__PLUGIN__/04_COMPILATION/_INPUTS_/INCLUDE/20xx_*` | Autodesk property — do not redistribute without rights; prefer a DevKit obtained from Autodesk |
 | wxWidgets 2.8.x | `INCLUDE/wx_vs8`, `INCLUDE/wx_vs9` | wxWindows / LGPL-like license — see wxWidgets notices |
-| Jetty, bundled JDK, etc. | installers / license server | Each binary has its own license |
+| Jetty **7.1.5**, servlet-api **2.5**, JDK **6**, ProGuard **4.5.x**, JavaService | license-server `dist/lib/`, `JAVASERVICE/` | **Not shipped** — obtain separately; each has its own license |
 
 Maya® is a trademark of Autodesk, Inc. This project is not affiliated with Autodesk.
 
@@ -87,7 +87,7 @@ Installer packaging keeps **copies** under `__PLUGIN__/05_INSTALLER/WINDOWS/_INP
 └── __ADMIN__/                ← internal license tools (RSAKeyGen, SupaLicense)
 ```
 
-Period **binaries** (`.mll`, `.so`, installer `.exe`) and dated factory snapshots were removed: this repo is **source-oriented**. Empty `_OUTPUTS_/` dirs remain as build targets.
+**Source-only publish:** rebuildable binaries (`.mll`, `.so`, `.exe`, `.jar`, `.war`, …) and external drops (Jetty, ProGuard, JDK, …) are **not** in git — empty `_OUTPUTS_/` / `dist/` / `lib/` dirs remain as build targets.
 
 ---
 
@@ -111,7 +111,9 @@ Period **binaries** (`.mll`, `.so`, installer `.exe`) and dated factory snapshot
 | **Autodesk Maya DevKit** | Headers & libs for Maya **2009 / 2010 / 2011**, 32- and 64-bit (`OpenMaya`, `Foundation`, …). Period copies sit under `__PLUGIN__/04_COMPILATION/_INPUTS_/INCLUDE/{2009,2010,2011}_{32,64}/`. |
 | **wxWidgets** | **2.8.11** (`wx_vs8` / `wx_vs9` in `INCLUDE/`). Linked libs: `wxmsw28u_core`, `wxbase28u`, `wxbase28u_net` (Windows); `wx-config` (Linux). |
 | **Boost** | At least `boost::thread` (mutex / condition) — typically from the Maya environment / Boost of that era. |
-| **Java** | **JDK 6** (a JDK 1.6.0_21 is even bundled in the Windows installer). Used for the encrypt tool and the license server. |
+| **Java** | **JDK 6** (period trees used `jdk1.6.0_21` under `JAVASERVICE/` — **not in git**). Encrypt tool + license server. |
+| **Jetty 7.1.5** + **servlet-api 2.5** | Drop the period jars into `LocalServerEmbedded/dist/lib/` (and Linux `server/data/lib/`). |
+| **ProGuard 4.5.x** | Optional hardening after the license-server jar build (`proguard.bat` / `proguard.pro`). |
 | **Python** | Maya **2.x** scripts (Maya 2009–2011). |
 
 ### Windows
@@ -131,7 +133,7 @@ Period **binaries** (`.mll`, `.so`, installer `.exe`) and dated factory snapshot
 | Installed Maya | Period paths such as `/usr/autodesk/maya2011-x64/{include,lib}` |
 | System **wxWidgets** | Flags via `wx-config --cxxflags` / `--libs` |
 
-> **Redistribution note.** The `INCLUDE/` folder (Maya DevKit + wxWidgets trees) and the bundled JDK are **excluded from this Git repo** (see `.gitignore`): obtain them separately to rebuild. Check Autodesk / wxWidgets terms before any local redistribution of those SDKs.
+> **Redistribution note.** Maya DevKit / wxWidgets (`INCLUDE/`), JDK, Jetty, servlet-api, ProGuard and other external drops are **excluded from git** (see `.gitignore`): obtain them separately to rebuild. Check each vendor’s terms before any local redistribution.
 
 ---
 
@@ -192,12 +194,13 @@ Core files often edited at the time: `st3dsr1compute.*` (compute), `stuiframe.*`
 
 ### 5. License server (archival)
 
-Kept as part of the **as-was commercial stack** (see [License](#license)). Sources / packaging:
+Kept as **sources** for the as-was commercial stack (see [License](#license)). Rebuild locally:
 
-- Embedded server: `05_INSTALLER/WINDOWS/_INPUTS_/LocalServerEmbedded/`
-- License admin: `__ADMIN__/SupaLicense`, `__ADMIN__/RSAKeyGen`
-- Period hardening step: `LocalServerEmbedded/proguard.bat`
-- Period end-user procedure: [server manual](docs/server-manual.pdf) (Java 6-era, ports 3636 / 8563)
+1. Obtain **JDK 6**, **Jetty 7.1.5** jars + **servlet-api 2.5** → place under `LocalServerEmbedded/dist/lib/` (mirror into Linux `server/data/lib/` if needed).
+2. Build NetBeans project `05_INSTALLER/WINDOWS/_INPUTS_/LocalServerEmbedded/` → `dist/LocalServerEmbedded.jar`.
+3. Optional period hardening: install **ProGuard 4.5.x** beside the project and run `proguard.bat` → `LocalServerEmbedded_out.jar` (what NSIS packages).
+4. Admin tools: `__ADMIN__/SupaLicense`, `__ADMIN__/RSAKeyGen` (sources only; rebuild the WAR locally).
+5. Period end-user procedure: [server manual](docs/server-manual.pdf) (Java 6-era, ports 3636 / 8563)
 
 ---
 
