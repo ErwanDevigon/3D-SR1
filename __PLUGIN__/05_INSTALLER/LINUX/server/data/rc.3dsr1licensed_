@@ -1,0 +1,29 @@
+NAME=rc.3dsr1licensed
+SCRIPTNAME=/etc/init.d/$NAME
+SERVERPROGRAMPATH=3dsr1server.jar
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+case $1 in
+        start)
+		if [ -n "`ps -Ao pid,args | grep java | grep 3dsr1server | egrep '^(\s)*[0-9]{1,}'`" ]
+		then
+			echo "3DSR1 License server is already running."							
+		else
+			echo "Starting 3DSR1 License server..."
+			cd $SERVERPATH
+                	java -jar $SERVERPROGRAMPATH > /dev/null 2>&1 &
+                	echo "Started."	
+		fi
+        ;;
+        stop)
+                echo "Stopping 3DSR1 License server..."
+                for pid in `ps -Ao pid,args | grep java | grep 3dsr1server | egrep '^(\s)*[0-9]{1,}' -o`; do kill -9 $pid; done
+                echo "Stopped."
+        ;;
+        *)
+                echo "Usage: $SCRIPTNAME {start|stop}" >&2
+                exit 2
+        ;;
+esac
+
+

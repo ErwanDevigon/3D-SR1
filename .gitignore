@@ -1,0 +1,34 @@
+# OS / editors
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+*.suo
+*.ncb
+*.user
+*.userosscache
+
+# Build artefacts (if regenerated)
+*.obj
+*.o
+*.o.d
+*.pdb
+*.idb
+*.ilk
+*.exp
+*.lib
+*.class
+*.sbr
+BuildLog.htm
+mt.dep
+*.intermediate.manifest
+
+# Third-party SDKs / runtimes — not republished (obtain separately)
+# Maya DevKit headers & libs + vendored wxWidgets trees
+__PLUGIN__/04_COMPILATION/_INPUTS_/INCLUDE/
+
+# Bundled JDK (use a system / downloaded JDK 6+ instead)
+__PLUGIN__/05_INSTALLER/WINDOWS/_INPUTS_/JAVASERVICE/jdk*/

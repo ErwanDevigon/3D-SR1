@@ -1,0 +1,88 @@
+#! D:/Nuke5.1v6/Nuke5.1.exe -nx
+version 5.1600
+define_window_layout_xml {<?xml version="1.0" encoding="UTF-8"?>
+<layout version="1.0">
+    <window x="0" y="0" w="1680" h="1020" screen="0">
+        <splitter orientation="1">
+            <split size="1194"></split>
+            <splitter orientation="1">
+                <split size="45"></split>
+                <dock id="" hideTitles="1" activePageId="Toolbar.1">
+                    <page id="Toolbar.1"></page>
+                </dock>
+                <split size="1145"></split>
+                <splitter orientation="2">
+                    <split size="616"></split>
+                    <dock id="" activePageId="Viewer.1">
+                        <page id="Viewer.1"></page>
+                    </dock>
+                    <split size="347"></split>
+                    <dock id="" activePageId="DAG.1">
+                        <page id="DAG.1"></page>
+                    </dock>
+                </splitter>
+            </splitter>
+            <split size="474"></split>
+            <dock id="" activePageId="Properties.1">
+                <page id="Properties.1"></page>
+            </dock>
+        </splitter>
+    </window>
+</layout>
+}
+Root {
+ inputs 0
+ name "S:/01_PROJETS/3D-SR1/03_3D/scenes/05_STEREO/STEREO_RIG/ERWAN/3D-SR1 User Manual/3D_SR1_Picture_03_AnaglyF.nk"
+ format "640 480 0 0 640 480 1 PC_Video"
+ proxy_type scale
+ proxy_format "640 480 0 0 640 480 1 PC_Video"
+ views "left #ff0000
+right #00ff00"
+ views_colours true
+}
+Read {
+ inputs 0
+ file "S:/01_PROJETS/3D-SR1/03_3D/scenes/05_STEREO/STEREO_RIG/ERWAN/3D-SR1 User Manual/3D_SR1_Picture_03_Right.jpg"
+ format "1010 651 0 0 1010 651 1 "
+ version 3
+ name Read1
+ xpos -289
+ ypos -141
+}
+Read {
+ inputs 0
+ file "S:/01_PROJETS/3D-SR1/03_3D/scenes/05_STEREO/STEREO_RIG/ERWAN/3D-SR1 User Manual/3D_SR1_Picture_03_Left.jpg"
+ format "1010 651 0 0 1010 651 1 "
+ version 3
+ name Read2
+ xpos -442
+ ypos -142
+}
+JoinViews {
+ inputs 2
+ name JoinViews1
+ xpos -378
+ ypos -13
+ viewassoc "left\nright"
+}
+Anaglyph {
+ views {left right}
+ amtcolour 1
+ name Anaglyph1
+ xpos -378
+ ypos 34
+}
+Write {
+ file "S:/01_PROJETS/3D-SR1/03_3D/scenes/05_STEREO/STEREO_RIG/ERWAN/3D-SR1 User Manual/3D_SR1_Picture_03_AnaglyF.png"
+ views {right}
+ file_type png
+ name Write1
+ selected true
+ xpos -378
+ ypos 79
+}
+Viewer {
+ name Viewer1
+ xpos 10
+ ypos -10
+}
