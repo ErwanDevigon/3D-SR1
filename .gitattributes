@@ -1,0 +1,23 @@
+# GitHub Linguist — language bar reflects hand-written sources, not generated blobs.
+# https://github.com/github-linguist/linguist/blob/main/docs/overrides.md
+
+# Embedded UI bitmaps → C++ (from 01_IMAGES / transform_pic)
+**/stimgfarm.cpp linguist-generated=true
+**/stimgfarm.h linguist-generated=true
+
+# Encrypted/embedded Maya Python → C++ (from 02_SCRIPT_PYTHON / Transform)
+**/stpythoncode.cpp linguist-generated=true
+**/stpythoncode.h linguist-generated=true
+
+# Third-party JavaService HTML docs (not project code)
+__PLUGIN__/05_INSTALLER/WINDOWS/_INPUTS_/JAVASERVICE/docs/** linguist-documentation=true
+
+# DCC scene leftovers (Maya / Nuke) — not source stats
+*.ma linguist-detectable=false
+*.nk linguist-detectable=false
+
+# Manual / packaging assets
+*.pdf linguist-documentation=true
+*.doc linguist-documentation=true
+*.docx linguist-documentation=true
+*.psd linguist-documentation=true

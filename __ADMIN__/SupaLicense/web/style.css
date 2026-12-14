@@ -1,0 +1,124 @@
+/* 
+    Document   : style
+    Created on : 22 juin 2010, 12:55:07
+    Author     : guyk
+    Description:
+        Purpose of the stylesheet follows.
+*/
+
+div.listdiv {
+    height: 530px;
+    overflow:auto;
+    border: hidden;
+}
+
+a:active {
+    text-decoration: none;
+    color : black;
+}
+
+a:link {
+    text-decoration: none;
+    color : black;
+}
+
+a:visited {
+    text-decoration: none;
+    color : black;
+}
+
+a:hover {
+    text-decoration : none;
+    color: blue;
+}
+
+table {
+    border: medium solid #6495ed;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    text-align: center;
+    font-family: monospace;
+    border: thin solid #6495ed;
+    padding: 5px;
+    background-color: #D0E3FA;
+}
+
+td {
+    font-family: sans-serif;
+    border: thin solid #6495ed;
+    padding: 5px;
+    text-align: center;
+    background-color: transparent;
+}
+
+td.customer {
+    font-family: sans-serif;
+    border: thin solid #6495ed;
+    width: 100%;
+    padding: 5px;
+    text-align: center;
+    background-color: transparent;
+}
+
+td.license {
+    font-family: sans-serif;
+    border: thin solid #6495ed;
+    width: 100%;
+    padding: 5px;
+    text-align: center;
+    background-color: transparent;
+}
+
+td.selectedcustomer {
+    font-family: sans-serif;
+    border: thin solid #6495ed;
+    padding: 5px;
+    text-align: center;
+    background-color: #D0E3FA;
+}
+
+form {
+    /*text-align : center;*/
+    background-color:transparent;
+    margin: 0;
+}
+
+label {
+    margin-top:20px;
+    display:block;
+}
+
+label.inline {
+    display:inline
+}
+
+input {
+    text-align : center;
+    border:1px solid black;
+    background-color:#A6BEDE;
+}
+
+textarea {
+    width: 80%;
+    text-align : center;
+    border:1px solid black;
+    background-color:#A6BEDE;
+}
+
+img {
+    border: hidden;
+}
+
+select, option {
+    background-color:#A6BEDE;
+}
+textarea {
+    border:1px solid black;
+    background-color:#A6BEDE;
+}
+
+
+
